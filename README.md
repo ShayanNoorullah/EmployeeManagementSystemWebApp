@@ -2,7 +2,8 @@
 
 ## 📋 Overview
 A comprehensive web application for managing employee data, departmental information, and various HR processes within an organization. This full-stack solution features a React-based frontend and Node.js backend with MySQL database support.
-![EMS](https://github.com/user-attachments/assets/4ccfe7d2-9ef9-4f0a-9835-abdc25308550)
+![EMS1](https://github.com/user-attachments/assets/bb4843ee-e0ed-4735-ab01-1bcddd7d8990)
+![EMS2](https://github.com/user-attachments/assets/4ccfe7d2-9ef9-4f0a-9835-abdc25308550)
 
 
 
