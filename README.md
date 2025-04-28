@@ -2,6 +2,9 @@
 
 ## 📋 Overview
 A comprehensive web application for managing employee data, departmental information, and various HR processes within an organization. This full-stack solution features a React-based frontend and Node.js backend with MySQL database support.
+![EMS](https://github.com/user-attachments/assets/4ccfe7d2-9ef9-4f0a-9835-abdc25308550)
+
+
 
 ## ✨ Features
 - **User Authentication**
@@ -109,7 +112,4 @@ npm run dev
 - Role-based access control
 
 ## 👥 Contributors
-- [Your Name](https://github.com/yourusername)
-
-## 📄 License
-This project is licensed under the [MIT License](LICENSE)
+- [Shayan Noorullah](https://github.com/ShayanNoorullah))
