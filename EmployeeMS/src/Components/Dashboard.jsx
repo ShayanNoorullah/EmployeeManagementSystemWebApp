@@ -1,183 +1,90 @@
-import React from "react";
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import axios from "axios";
+import { API, DEMO } from '../config'
+
+const NAV = [
+  { group: 'Overview', items: [
+    { to: '/dashboard', icon: 'speedometer2', label: 'Dashboard', end: true },
+  ]},
+  { group: 'Organisation', items: [
+    { to: '/dashboard/employee', icon: 'people', label: 'Employees' },
+    { to: '/dashboard/department', icon: 'diagram-3', label: 'Departments' },
+    { to: '/dashboard/position', icon: 'briefcase', label: 'Positions' },
+  ]},
+  { group: 'Work', items: [
+    { to: '/dashboard/project', icon: 'kanban', label: 'Projects' },
+    { to: '/dashboard/task', icon: 'list-check', label: 'Tasks' },
+    { to: '/dashboard/meetings', icon: 'calendar-event', label: 'Meetings' },
+    { to: '/dashboard/attendance', icon: 'clock-history', label: 'Attendance' },
+  ]},
+  { group: 'People ops', items: [
+    { to: '/dashboard/payroll', icon: 'cash-stack', label: 'Payroll' },
+    { to: '/dashboard/performance', icon: 'graph-up-arrow', label: 'Performance' },
+    { to: '/dashboard/leaves', icon: 'airplane', label: 'Leave requests' },
+    { to: '/dashboard/training', icon: 'mortarboard', label: 'Training' },
+    { to: '/dashboard/benefits', icon: 'gift', label: 'Benefits' },
+    { to: '/dashboard/disciplinaryaction', icon: 'exclamation-octagon', label: 'Disciplinary' },
+  ]},
+]
+
+const titleFor = (path) => {
+  for (const g of NAV) for (const i of g.items) if (i.to === path) return i.label
+  if (path.includes('/add_')) return 'Add record'
+  if (path.includes('/edit_')) return 'Edit record'
+  return 'Dashboard'
+}
 
 const Dashboard = () => {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const [open, setOpen] = useState(false)
   axios.defaults.withCredentials = true
   const handleLogout = () => {
-    axios.get('http://localhost:3000/auth/logout')
+    axios.get(API + '/auth/logout')
     .then(result => {
-      if(result.data.Status) { 
+      if(result.data.Status) {
         localStorage.removeItem("valid")
         navigate('/')
       }
     })
   }
   return (
-    <div className="container-fluid">
-      <div className="row flex-nowrap">
-        <div className="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-dark">
-          <div className="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
-            <Link
-              to="/dashboard"
-              className="d-flex align-items-center pb-3 mb-md-1 mt-md-3 me-md-auto text-white text-decoration-none"
-            >
-              <span className="fs-5 fw-bolder d-none d-sm-inline">
-                NUCES DB PROJECT
-              </span>
-            </Link>
-            <ul
-              className="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start"
-              id="menu"
-            >
-              <li className="w-100">
-                <Link
-                  to="/dashboard"
-                  className="nav-link text-white px-0 align-middle"
-                >
-                  <i className="fs-4 bi-speedometer2 ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Dashboard</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/employee"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-people ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">
-                    Manage Employees
-                  </span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/department"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-person ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Manage Departments</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/position"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-person ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Manage Positions</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/project"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-person ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Manage Projects</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/task"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-columns ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Assign Task</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/attendance"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-person ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Manage Attendance</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/meetings"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-person ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Manage Meetings</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/payroll"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-person ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Manage Payroll</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/performance"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-columns ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Review Performance</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/leaves"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-columns ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Review Leaves</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/training"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-columns ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Review Training</span>
-                </Link>
-              </li>
-              <li className="w-100">
-                <Link
-                  to="/dashboard/benefits"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-columns ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Review Benefits</span>
-                </Link>
-              </li>
-
-              <li className="w-100">
-                <Link
-                  to="/dashboard/disciplinaryaction"
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-columns ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Disciplinary Actions</span>
-                </Link>
-              </li>
-              <li className="w-100" onClick={handleLogout}>
-              <Link
-                  className="nav-link px-0 align-middle text-white"
-                >
-                  <i className="fs-4 bi-power ms-2"></i>
-                  <span className="ms-2 d-none d-sm-inline">Logout</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="col p-0 m-0">
-            <div className="p-2 d-flex justify-content-center shadow">
-                <h4>EMPLOYEE MANAGEMENT SYSTEM</h4>
+    <div className={`app-shell ${open ? 'nav-open' : ''}`}>
+      <aside className="sidebar">
+        <Link to="/dashboard" className="brand-mark" onClick={() => setOpen(false)}>
+          <span className="brand-logo"><i className="bi bi-people-fill"></i></span> Workforce EMS
+        </Link>
+        <nav>
+          {NAV.map(g => (
+            <div key={g.group} className="nav-group">
+              <div className="nav-group-label">{g.group}</div>
+              {g.items.map(i => (
+                <NavLink key={i.to} to={i.to} end={i.end} className="side-link" onClick={() => setOpen(false)}>
+                  <i className={`bi bi-${i.icon}`}></i><span>{i.label}</span>
+                </NavLink>
+              ))}
             </div>
-            <Outlet />
-        </div>
+          ))}
+        </nav>
+        <button className="side-link logout" onClick={handleLogout}>
+          <i className="bi bi-box-arrow-left"></i><span>Sign out</span>
+        </button>
+      </aside>
+      <div className="scrim" onClick={() => setOpen(false)}></div>
+      <div className="main-col">
+        <header className="topbar">
+          <button className="menu-btn" aria-label="Open menu" onClick={() => setOpen(!open)}><i className="bi bi-list"></i></button>
+          <h1 className="page-title">{titleFor(pathname)}</h1>
+          <div className="topbar-right">
+            {DEMO && <span className="demo-badge" title="Changes are saved in this browser only">Demo data</span>}
+            <span className="avatar-sm"><i className="bi bi-person"></i></span>
+          </div>
+        </header>
+        <main className="content">
+          <Outlet />
+        </main>
       </div>
     </div>
   );

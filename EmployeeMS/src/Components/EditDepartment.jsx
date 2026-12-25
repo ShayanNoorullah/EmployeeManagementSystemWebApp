@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditDepartment = () => {
     const {id} = useParams()
@@ -12,7 +13,7 @@ const EditDepartment = () => {
       const navigate = useNavigate()
 
       useEffect(()=> {
-        axios.get('http://localhost:3000/auth/department/'+id)
+        axios.get(API + '/auth/department/'+id)
         .then(result => {
             setDepartment({
                 ...department,
@@ -25,7 +26,7 @@ const EditDepartment = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        axios.put('http://localhost:3000/auth/edit_department/'+id, department)
+        axios.put(API + '/auth/edit_department/'+id, department)
         .then(result => {
             if(result.data.Status) {
                 navigate('/dashboard/department')

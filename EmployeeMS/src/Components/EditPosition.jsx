@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditPosition = () => {
     const {id} = useParams()
@@ -17,7 +18,7 @@ const EditPosition = () => {
       const [department, setDepartment] = useState([]);
       useEffect(() => {
         axios
-          .get("http://localhost:3000/auth/department")
+          .get(API + "/auth/department")
           .then((result) => {
             if (result.data.Status) {
               setDepartment(result.data.Result);
@@ -29,7 +30,7 @@ const EditPosition = () => {
       }, []);
 
       useEffect(()=> {
-        axios.get('http://localhost:3000/auth/position/'+id)
+        axios.get(API + '/auth/position/'+id)
         .then(result => {
             setPosition({
                 ...position,
@@ -45,7 +46,7 @@ const EditPosition = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        axios.put('http://localhost:3000/auth/edit_position/'+id, position)
+        axios.put(API + '/auth/edit_position/'+id, position)
         .then(result => {
             if(result.data.Status) {
                 navigate('/dashboard/position')

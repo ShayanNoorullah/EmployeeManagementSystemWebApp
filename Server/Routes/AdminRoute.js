@@ -16,7 +16,7 @@ router.post("/adminlogin", (req, res) => {
       const email = result[0].email;
       const token = jwt.sign(
         { role: "admin", email: email, id: result[0].id },
-        "jwt_secret_key",
+        process.env.JWT_SECRET || "jwt_secret_key",
         { expiresIn: "1d" }
       );
       res.cookie('token', token)
@@ -96,7 +96,7 @@ router.post('/add_payroll', express.urlencoded({ extended: true }),  (req, res) 
         req.body.basicsalary,
         req.body.bonus,
         req.body.deduction,
-        (req.body.basicsalary + req.body.bonus - req.body.deduction),
+        (Number(req.body.basicsalary || 0) + Number(req.body.bonus || 0) - Number(req.body.deduction || 0)),
         req.body.paydate,
         req.body.payperiod,
         req.body.emp_id
@@ -135,7 +135,7 @@ router.put('/edit_payroll/:id', (req, res) => {
         req.body.basicsalary,
         req.body.bonus,
         req.body.deduction,
-        (req.body.basicsalary + req.body.bonus - req.body.deduction),
+        (Number(req.body.basicsalary || 0) + Number(req.body.bonus || 0) - Number(req.body.deduction || 0)),
         req.body.paydate,
         req.body.payperiod,
         req.body.emp_id
@@ -448,7 +448,7 @@ router.get('/benefits/:id', (req, res) => {
 
 router.put('/edit_benefits/:id', (req, res) => {
     const id = req.params.id;
-    const sql = `UPDATE training
+    const sql = `UPDATE benefits
         set type = ?, startdate = ?, duration = ?, emp_id = ?
         Where id = ?`
     const values = [

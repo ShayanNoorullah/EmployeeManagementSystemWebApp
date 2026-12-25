@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API } from '../config'
 
 const AddDepartment = () => {
     const [department, setDepartment] = useState({
@@ -13,7 +14,7 @@ const AddDepartment = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        axios.post('http://localhost:3000/auth/add_department', {
+        axios.post(API + '/auth/add_department', {
             name: department.name,
             location: department.location,
             numberofemployees: department.numberofemployees

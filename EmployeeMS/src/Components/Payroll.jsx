@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Payroll = () => {
 
     const [payroll, setPayroll] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/payroll')
+        axios.get(API + '/auth/payroll')
         .then(result => {
             if(result.data.Status) {
                 setPayroll(result.data.Result);
@@ -17,7 +18,7 @@ const Payroll = () => {
         }).catch(err => console.log(err))
     }, [])
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_payroll/'+id)
+        axios.delete(API + '/auth/delete_payroll/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

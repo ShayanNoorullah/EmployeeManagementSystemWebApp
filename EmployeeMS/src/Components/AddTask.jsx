@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API } from '../config'
 
 const AddTask = () => {
   const [task, setTask] = useState({
@@ -17,7 +18,7 @@ const AddTask = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/auth/project")
+      .get(API + "/auth/project")
       .then((result) => {
         if (result.data.Status) {
             console.log("Project Data:", result.data.Result);
@@ -31,7 +32,7 @@ const AddTask = () => {
 
     useEffect(() => {
     axios
-      .get("http://localhost:3000/auth/employee")
+      .get(API + "/auth/employee")
       .then((result) => {
         if (result.data.Status) {
             console.log("Employee Data:", result.data.Result);
@@ -46,7 +47,7 @@ const AddTask = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
     console.log("Task state before submit:", task);
-    axios.post('http://localhost:3000/auth/add_task', {
+    axios.post(API + '/auth/add_task', {
         name: task.name,
         description: task.description,
         duedate: task.duedate,

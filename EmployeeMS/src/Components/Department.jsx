@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Department = () => {
 
     const [department, setDepartment] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/department')
+        axios.get(API + '/auth/department')
         .then(result => {
             if(result.data.Status) {
                 setDepartment(result.data.Result);
@@ -18,7 +19,7 @@ const Department = () => {
     }, [])
 
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_department/'+id)
+        axios.delete(API + '/auth/delete_department/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

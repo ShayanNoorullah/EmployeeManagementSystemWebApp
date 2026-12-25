@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API } from '../config'
 
 const AddPerformance = () => {
     const [performance, setPerformance] = useState({
@@ -16,7 +17,7 @@ const AddPerformance = () => {
     const [employee, setEmployee] = useState([]);
     useEffect(() => {
       axios
-        .get("http://localhost:3000/auth/employee")
+        .get(API + "/auth/employee")
         .then((result) => {
           if (result.data.Status) {
             setEmployee(result.data.Result);
@@ -30,7 +31,7 @@ const AddPerformance = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        axios.post('http://localhost:3000/auth/add_performance', {
+        axios.post(API + '/auth/add_performance', {
             reviewdate: performance.reviewdate,
             ratings: performance.ratings,
             feedback: performance.feedback,

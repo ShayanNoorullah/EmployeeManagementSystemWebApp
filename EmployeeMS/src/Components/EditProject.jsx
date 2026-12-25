@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditProject = () => {
     const {id} = useParams()
@@ -13,7 +14,7 @@ const EditProject = () => {
       const navigate = useNavigate()
 
       useEffect(() => {
-        axios.get('http://localhost:3000/auth/project/' + id)
+        axios.get(API + '/auth/project/' + id)
             .then(result => {
                 setProject({
                     ...project, 
@@ -28,7 +29,7 @@ const EditProject = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Submitting form with data:", project);
-        axios.put('http://localhost:3000/auth/edit_project/'+id, project)
+        axios.put(API + '/auth/edit_project/'+id, project)
         .then(result => {
             console.log("Result:", result.data);
             if(result.data.Status) {

@@ -2,6 +2,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom';
+import { API } from '../config'
 
 
 const Project = () => {
@@ -9,7 +10,7 @@ const Project = () => {
     const [project, setProject] = useState([])
     const navigate = useNavigate()
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/project')
+        axios.get(API + '/auth/project')
         .then(result => {
             if(result.data.Status) {
                 setProject(result.data.Result);
@@ -19,7 +20,7 @@ const Project = () => {
         }).catch(err => console.log(err))
     }, []);
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_project/'+id)
+        axios.delete(API + '/auth/delete_project/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

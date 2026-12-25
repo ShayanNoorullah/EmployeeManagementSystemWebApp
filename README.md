@@ -3,6 +3,15 @@
 ## 📋 Overview
 A comprehensive web application for managing employee data, departmental information, and various HR processes within an organization. This full-stack solution features a React-based frontend and Node.js backend with MySQL database support.
 
+**Live demo:** [ems.shayannoorullah.tech](https://ems.shayannoorullah.tech)
+
+The hosted demo runs entirely in the browser with sample company data, so you can sign in and try every screen without installing anything. Changes you make are saved in your own browser only.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@northwind.demo | demo1234 |
+| Employee | ayesha.khan@northwind.demo | demo1234 |
+
 ![EMS1](https://github.com/user-attachments/assets/bb4843ee-e0ed-4735-ab01-1bcddd7d8990)
 
 
@@ -73,7 +82,7 @@ A comprehensive web application for managing employee data, departmental informa
 
 #### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/EmployeeManagementSystemWebApp.git
+git clone https://github.com/ShayanNoorullah/EmployeeManagementSystemWebApp.git
 cd EmployeeManagementSystemWebApp
 ```
 
@@ -84,7 +93,8 @@ cd EmployeeManagementSystemWebApp
 ```bash
 cd Server
 npm install
-# Create a .env file with database connection details if needed
+# Optional settings: DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET,
+# CLIENT_ORIGIN (comma-separated allowed origins) and PORT
 npm start
 ```
 
@@ -94,6 +104,7 @@ cd ../EmployeeMS
 npm install
 npm run dev
 ```
+Set `VITE_API_URL` if the API runs somewhere other than `http://localhost:3000`. To run the frontend on its own with sample data, start it with `VITE_DEMO=true npm run dev`.
 
 #### 5. Access the Application
 - The backend server will run on http://localhost:3000
@@ -114,4 +125,4 @@ npm run dev
 - Role-based access control
 
 ## 👥 Contributors
-- [Shayan Noorullah](https://github.com/ShayanNoorullah))
+- [Shayan Noorullah](https://github.com/ShayanNoorullah)

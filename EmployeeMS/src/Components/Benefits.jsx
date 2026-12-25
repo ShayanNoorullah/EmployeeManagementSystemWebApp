@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Benefits = () => {
 
     const [benefits, setBenefits] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/benefits')
+        axios.get(API + '/auth/benefits')
         .then(result => {
             if(result.data.Status) {
                 setBenefits(result.data.Result);
@@ -17,7 +18,7 @@ const Benefits = () => {
         }).catch(err => console.log(err))
     }, [])
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_benefits/'+id)
+        axios.delete(API + '/auth/delete_benefits/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

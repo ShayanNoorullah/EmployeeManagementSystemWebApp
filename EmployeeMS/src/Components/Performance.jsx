@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Performance = () => {
 
     const [performance, setPerformance] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/performance')
+        axios.get(API + '/auth/performance')
         .then(result => {
             if(result.data.Status) {
                 setPerformance(result.data.Result);
@@ -17,7 +18,7 @@ const Performance = () => {
         }).catch(err => console.log(err))
     }, [])
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_performance/'+id)
+        axios.delete(API + '/auth/delete_performance/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

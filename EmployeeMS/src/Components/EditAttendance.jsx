@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditAttendance = () => {
     const {id} = useParams()
@@ -15,7 +16,7 @@ const EditAttendance = () => {
       const [employee, setEmployee] = useState([]);
       useEffect(() => {
         axios
-          .get("http://localhost:3000/auth/employee")
+          .get(API + "/auth/employee")
           .then((result) => {
             if (result.data.Status) {
               setEmployee(result.data.Result);
@@ -27,7 +28,7 @@ const EditAttendance = () => {
       }, []);
 
       useEffect(()=> {
-        axios.get('http://localhost:3000/auth/attendance/'+id)
+        axios.get(API + '/auth/attendance/'+id)
         .then(result => {
             setAttendance({
                 ...attendance,
@@ -41,7 +42,7 @@ const EditAttendance = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        axios.put('http://localhost:3000/auth/edit_attendance/'+id, attendance)
+        axios.put(API + '/auth/edit_attendance/'+id, attendance)
         .then(result => {
             if(result.data.Status) {
                 navigate('/dashboard/attendance')

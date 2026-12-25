@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API } from '../config'
 
 const AddEmployee = () => {
   const [employee, setEmployee] = useState(
@@ -22,7 +23,7 @@ const AddEmployee = () => {
   const [department, setDepartment] = useState([]);
   useEffect(() => {
     axios
-      .get("http://localhost:3000/auth/department")
+      .get(API + "/auth/department")
       .then((result) => {
         if (result.data.Status) {
           setDepartment(result.data.Result);
@@ -37,7 +38,7 @@ const AddEmployee = () => {
   const [position, setPosition] = useState([]);
   useEffect(() => {
     axios
-      .get("http://localhost:3000/auth/position")
+      .get(API + "/auth/position")
       .then((result) => {
         if (result.data.Status) {
           setPosition(result.data.Result);
@@ -52,7 +53,7 @@ const AddEmployee = () => {
   const [meetings, setMeeting] = useState([]);
   useEffect(() => {
     axios
-      .get("http://localhost:3000/auth/meetings")
+      .get(API + "/auth/meetings")
       .then((result) => {
         if (result.data.Status) {
           setMeeting(result.data.Result);
@@ -78,7 +79,7 @@ const AddEmployee = () => {
 
 
     axios
-      .post("http://localhost:3000/auth/add_employee", formData)
+      .post(API + "/auth/add_employee", formData)
       .then((result) => {
         if (result.data.Status) {
           navigate("/dashboard/employee");

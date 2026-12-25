@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditPayroll = () => {
     const {id} = useParams()
@@ -19,7 +20,7 @@ const EditPayroll = () => {
       const [employee, setEmployee] = useState([]);
       useEffect(() => {
         axios
-          .get("http://localhost:3000/auth/employee")
+          .get(API + "/auth/employee")
           .then((result) => {
             if (result.data.Status) {
               setEmployee(result.data.Result);
@@ -31,7 +32,7 @@ const EditPayroll = () => {
       }, []);
 
       useEffect(()=> {
-        axios.get('http://localhost:3000/auth/payroll/'+id)
+        axios.get(API + '/auth/payroll/'+id)
         .then(result => {
             setPayroll({
                 ...payroll,
@@ -48,7 +49,7 @@ const EditPayroll = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        axios.put('http://localhost:3000/auth/edit_payroll/'+id, payroll)
+        axios.put(API + '/auth/edit_payroll/'+id, payroll)
         .then(result => {
             if(result.data.Status) {
                 navigate('/dashboard/payroll')

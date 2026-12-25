@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Meetings = () => {
 
     const [meetings, setMeetings] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/meetings')
+        axios.get(API + '/auth/meetings')
         .then(result => {
             if(result.data.Status) {
                 setMeetings(result.data.Result);
@@ -17,7 +18,7 @@ const Meetings = () => {
         }).catch(err => console.log(err))
     }, [])
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_meetings/'+id)
+        axios.delete(API + '/auth/delete_meetings/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

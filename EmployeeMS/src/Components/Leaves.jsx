@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Leaves = () => {
 
     const [leaves, setLeaves] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/leaves')
+        axios.get(API + '/auth/leaves')
         .then(result => {
             if(result.data.Status) {
                 setLeaves(result.data.Result);
@@ -17,7 +18,7 @@ const Leaves = () => {
         }).catch(err => console.log(err))
     }, [])
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_leaves/'+id)
+        axios.delete(API + '/auth/delete_leaves/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

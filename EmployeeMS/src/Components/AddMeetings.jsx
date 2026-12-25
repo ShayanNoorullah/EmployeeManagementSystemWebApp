@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API } from '../config'
 
 const AddMeetings = () => {
     const [meetings, setMeetings] = useState({
@@ -17,7 +18,7 @@ const AddMeetings = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        axios.post('http://localhost:3000/auth/add_meetings', {
+        axios.post(API + '/auth/add_meetings', {
             title: meetings.title,
             description: meetings.description,
             date: meetings.date,

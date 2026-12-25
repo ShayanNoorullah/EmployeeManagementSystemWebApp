@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Training = () => {
 
     const [training, setTraining] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/training')
+        axios.get(API + '/auth/training')
         .then(result => {
             if(result.data.Status) {
                 setTraining(result.data.Result);
@@ -20,7 +21,7 @@ const Training = () => {
     
 
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_training/'+id)
+        axios.delete(API + '/auth/delete_training/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

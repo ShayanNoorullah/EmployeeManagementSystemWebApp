@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { API } from '../config'
 
 const AddBenefits = () => {
     const [benefits, setBenefits] = useState({
@@ -15,7 +16,7 @@ const AddBenefits = () => {
     const [employee, setEmployee] = useState([]);
     useEffect(() => {
       axios
-        .get("http://localhost:3000/auth/employee")
+        .get(API + "/auth/employee")
         .then((result) => {
           if (result.data.Status) {
             setEmployee(result.data.Result);
@@ -29,7 +30,7 @@ const AddBenefits = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        axios.post('http://localhost:3000/auth/add_benefits', {
+        axios.post(API + '/auth/add_benefits', {
             type: benefits.type,
             startdate: benefits.startdate, 
             duration: benefits.duration,

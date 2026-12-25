@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate  } from 'react-router-dom'
+import { API } from '../config'
 
 const Task = () => {
 
     const [task, setTask] = useState([])
     const navigate = useNavigate()
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/task')
+        axios.get(API + '/auth/task')
         .then(result => {
             if(result.data.Status) {
                 setTask(result.data.Result);
@@ -17,7 +18,7 @@ const Task = () => {
         }).catch(err => console.log(err))
     }, [])
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_task/'+id)
+        axios.delete(API + '/auth/delete_task/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditEmployee = () => {
     const {id} = useParams()
@@ -19,7 +20,7 @@ const EditEmployee = () => {
       const navigate = useNavigate()
 
       useEffect(()=> {
-        axios.get('http://localhost:3000/auth/department')
+        axios.get(API + '/auth/department')
         .then(result => {
             if(result.data.Status) {
                 setDepartment(result.data.Result);
@@ -31,7 +32,7 @@ const EditEmployee = () => {
 
         useEffect(() => {
           axios
-            .get("http://localhost:3000/auth/meetings")
+            .get(API + "/auth/meetings")
             .then((result) => {
               if (result.data.Status) {
                 setMeeting(result.data.Result);
@@ -44,7 +45,7 @@ const EditEmployee = () => {
         
         useEffect(() => {
           axios
-            .get("http://localhost:3000/auth/position")
+            .get(API + "/auth/position")
             .then((result) => {
               if (result.data.Status) {
                 setPosition(result.data.Result);
@@ -57,7 +58,7 @@ const EditEmployee = () => {
 
         
         useEffect(() => {
-        axios.get('http://localhost:3000/auth/employee/'+id)
+        axios.get(API + '/auth/employee/'+id)
         .then(result => {
             setEmployee({
                 ...employee,
@@ -74,7 +75,7 @@ const EditEmployee = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        axios.put('http://localhost:3000/auth/edit_employee/'+id, employee)
+        axios.put(API + '/auth/edit_employee/'+id, employee)
         .then(result => {
             if(result.data.Status) {
                 navigate('/dashboard/employee')

@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API } from '../config'
 
 const AddProject = () => {
   const [project, setProject] = useState({
@@ -15,7 +16,7 @@ const AddProject = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    axios.post('http://localhost:3000/auth/add_project', {
+    axios.post(API + '/auth/add_project', {
         p_name: project.p_name,
         description: project.description,
         startdate: project.startdate,

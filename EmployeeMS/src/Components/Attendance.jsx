@@ -1,13 +1,14 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { API } from '../config'
 
 const Attendance = () => {
 
     const [attendance, setAttendance] = useState([])
 
     useEffect(()=> {
-        axios.get('http://localhost:3000/auth/attendance')
+        axios.get(API + '/auth/attendance')
         .then(result => {
             if(result.data.Status) {
                 setAttendance(result.data.Result);
@@ -17,7 +18,7 @@ const Attendance = () => {
         }).catch(err => console.log(err))
     }, [])
     const handleDelete = (id) => {
-        axios.delete('http://localhost:3000/auth/delete_attendance/'+id)
+        axios.delete(API + '/auth/delete_attendance/'+id)
         .then(result => {
             if(result.data.Status) {
                 window.location.reload()

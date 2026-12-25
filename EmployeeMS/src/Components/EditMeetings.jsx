@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditMeetings = () => {
     const {id} = useParams()
@@ -16,7 +17,7 @@ const EditMeetings = () => {
       const navigate = useNavigate()
 
       useEffect(()=> {
-        axios.get('http://localhost:3000/auth/meetings/'+id)
+        axios.get(API + '/auth/meetings/'+id)
         .then(result => {
             setMeetings({
                 ...meetings,
@@ -33,7 +34,7 @@ const EditMeetings = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        axios.put('http://localhost:3000/auth/edit_meetings/'+id, meetings)
+        axios.put(API + '/auth/edit_meetings/'+id, meetings)
         .then(result => {
             if(result.data.Status) {
                 navigate('/dashboard/meetings')

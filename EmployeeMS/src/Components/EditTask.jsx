@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { API } from '../config'
 
 const EditTask = () => {
     const {id} = useParams()
@@ -17,7 +18,7 @@ const EditTask = () => {
       const [project, setProject] = useState([]);
       useEffect(() => {
         axios
-          .get("http://localhost:3000/auth/project")
+          .get(API + "/auth/project")
           .then((result) => {
             if (result.data.Status) {
                 console.log("Project Data:", result.data.Result);
@@ -32,7 +33,7 @@ const EditTask = () => {
         const [employee, setEmployee] = useState([]);
         useEffect(() => {
         axios
-          .get("http://localhost:3000/auth/employee")
+          .get(API + "/auth/employee")
           .then((result) => {
             if (result.data.Status) {
                 console.log("Employee Data:", result.data.Result);
@@ -44,7 +45,7 @@ const EditTask = () => {
           .catch((err) => console.log(err));
         }, []);
       useEffect(()=> {
-        axios.get('http://localhost:3000/auth/task/'+id)
+        axios.get(API + '/auth/task/'+id)
         .then(result => {
             setTask({
                 ...task,
@@ -60,7 +61,7 @@ const EditTask = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        axios.put('http://localhost:3000/auth/edit_task/'+id, task)
+        axios.put(API + '/auth/edit_task/'+id, task)
         .then(result => {
             if(result.data.Status) {
                 navigate('/dashboard/task')
