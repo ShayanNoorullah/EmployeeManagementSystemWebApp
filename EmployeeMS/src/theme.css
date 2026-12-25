@@ -132,3 +132,10 @@ ul li :hover { background-color: inherit; }
   .menu-btn { display: grid; place-items: center; }
   .content, .topbar { padding-left: 16px; padding-right: 16px; }
 }
+
+/* List page header: title on the left, add button on the right */
+.content > .px-5 { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 14px; }
+.content > .px-5 > .d-flex.justify-content-center { margin: 0; }
+.content > .px-5 > .d-flex h3 { margin: 0; }
+.content > .px-5 > .mt-3 { grid-column: 1 / -1; margin-top: 0 !important; }
+.content > .d-flex.justify-content-center.align-items-center { justify-content: flex-start !important; }
